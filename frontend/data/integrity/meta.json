@@ -1,0 +1,25 @@
+{
+  "generatedAt": "2026-12-28T19:29:18Z",
+  "paperCount": 73281,
+  "retractedCount": 70731,
+  "flaggedCount": 844,
+  "eocCount": 1705,
+  "journalCount": 9278,
+  "publisherCount": 1739,
+  "institutionCount": 18017,
+  "countryCount": 245,
+  "reasonCount": 113,
+  "authorCount": 16991,
+  "collectionCount": 11,
+  "hijackedCount": 486,
+  "sources": [
+    "Retraction Watch / Crossref CSV, 24 Dec 2026",
+    "IEEE Crossref retraction notices, 26 Oct 2026",
+    "Blacklight RNG list, Dec 2026",
+    "Metascience Observatory Europe PMC RNG findings, Dec 2026",
+    "OpenAlex DOI enrichment for 2026 waves",
+    "Richardson et al. mill / image-sharing DOI corpora",
+    "Problematic Paper Screener tortured-phrase snapshot, Mar 2024",
+    "Retraction Watch Hijacked Journal Checker, 9 Nov 2026"
+  ]
+}

@@ -16,6 +16,7 @@ export function SiteHeader() {
           <Link href="/topics/" className="hover:text-gray-100">Collections</Link>
           <Link href="/years/" className="hover:text-gray-100 hidden sm:inline">Years</Link>
           <Link href="/documents/" className="hover:text-gray-100">Documents</Link>
+          <Link href="/integrity/" className="hover:text-gray-100">Integrity</Link>
           <Link href="/agencies/" className="hover:text-gray-100 hidden sm:inline">Agencies</Link>
           <Link href="/search/" className="hover:text-gray-100">Search</Link>
           <Link href="/stats/" className="hover:text-gray-100 hidden md:inline">Stats</Link>
@@ -51,6 +52,7 @@ export function SiteFooter() {
             <li><Link href="/topics/" className="hover:text-gray-100">All collections</Link></li>
             <li><Link href="/years/" className="hover:text-gray-100">Release years</Link></li>
             <li><Link href="/documents/" className="hover:text-gray-100">All documents</Link></li>
+            <li><Link href="/integrity/" className="hover:text-gray-100">Paper integrity wiki</Link></li>
             <li><Link href="/agencies/" className="hover:text-gray-100">Agencies</Link></li>
             <li><Link href="/search/" className="hover:text-gray-100">Search</Link></li>
             <li><Link href="/guides/" className="hover:text-gray-100">Guides</Link></li>

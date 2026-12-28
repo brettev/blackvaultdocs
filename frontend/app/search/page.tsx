@@ -32,6 +32,14 @@ export default async function SearchPage() {
 
       <SearchBox index={index} />
 
+      <p className="mt-6 text-sm text-gray-500">
+        Looking for retracted papers or integrity flags?{' '}
+        <Link href="/integrity/search/" className="text-red-400 hover:text-red-300">
+          Search the integrity wiki
+        </Link>
+        .
+      </p>
+
       <section className="mt-12 rounded-md border border-gray-800 bg-gray-900/40 p-6 text-sm text-gray-400">
         <h2 className="text-sm font-semibold uppercase tracking-widest text-gray-300">
           Tips

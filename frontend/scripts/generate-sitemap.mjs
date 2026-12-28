@@ -25,6 +25,7 @@ import { writeFile, mkdir, readFile, readdir } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { gunzipSync } from 'node:zlib';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = resolve(__dirname, '..', 'public');
@@ -50,7 +51,21 @@ const FIXED_ROUTES = [
   '/about/',
   '/guides/',
   '/ties/',
+  '/integrity/',
+  '/integrity/papers/',
+  '/integrity/journals/',
+  '/integrity/publishers/',
+  '/integrity/institutions/',
+  '/integrity/countries/',
+  '/integrity/reasons/',
+  '/integrity/authors/',
+  '/integrity/collections/',
+  '/integrity/hijacked/',
+  '/integrity/search/',
 ];
+
+const INTEGRITY_DIR = resolve(__dirname, '..', 'data', 'integrity');
+const INTEGRITY_PER_FILE = 10_000;
 
 /** Keep in lock-step with app/lib/virtualTopics.ts */
 const VIRTUAL_TOPICS = [
@@ -239,6 +254,59 @@ async function writeSitemap(filename, urls) {
   console.log(`[sitemap]   wrote sitemaps/${filename} (${urls.length} urls)`);
 }
 
+async function readIntegrityJson(name) {
+  const path = resolve(INTEGRITY_DIR, name);
+  if (name.endsWith('.gz')) {
+    const buf = await readFile(path);
+    return JSON.parse(gunzipSync(buf).toString('utf8'));
+  }
+  return JSON.parse(await readFile(path, 'utf8'));
+}
+
+async function writeIntegritySitemaps(today, indexEntries) {
+  if (!existsSync(resolve(INTEGRITY_DIR, 'meta.json'))) {
+    console.log('[sitemap]   skipping integrity sitemaps — corpus missing');
+    return;
+  }
+  const meta = await readIntegrityJson('meta.json');
+  const lastmod = (meta.generatedAt ?? today).slice(0, 10);
+  const kinds = [
+    ['papers', 'papers.json.gz', (row) => `/integrity/papers/${row.slug}/`],
+    ['journals', 'journals.json.gz', (row) => `/integrity/journals/${row.slug}/`],
+    ['publishers', 'publishers.json.gz', (row) => `/integrity/publishers/${row.slug}/`],
+    ['institutions', 'institutions.json.gz', (row) => `/integrity/institutions/${row.slug}/`],
+    ['countries', 'countries.json.gz', (row) => `/integrity/countries/${row.slug}/`],
+    ['reasons', 'reasons.json.gz', (row) => `/integrity/reasons/${row.slug}/`],
+    ['authors', 'authors.json.gz', (row) => `/integrity/authors/${row.slug}/`],
+    ['collections', 'collections.json.gz', (row) => `/integrity/collections/${row.slug}/`],
+    ['hijacked', 'hijacked.json.gz', (row) => `/integrity/hijacked/${row.slug}/`],
+  ];
+
+  for (const [kind, file, locFor] of kinds) {
+    const rows = await readIntegrityJson(file);
+    rows.sort((a, b) => String(a.slug).localeCompare(String(b.slug)));
+    if (rows.length <= INTEGRITY_PER_FILE) {
+      const fname = `sitemap-integrity-${kind}.xml`;
+      await writeSitemap(
+        fname,
+        rows.map((row) => urlTag(locFor(row), lastmod, 'weekly')),
+      );
+      indexEntries.push({ path: `/sitemaps/${fname}`, lastmod });
+      continue;
+    }
+    for (let i = 0; i < rows.length; i += INTEGRITY_PER_FILE) {
+      const chunk = rows.slice(i, i + INTEGRITY_PER_FILE);
+      const idx = Math.floor(i / INTEGRITY_PER_FILE) + 1;
+      const fname = `sitemap-integrity-${kind}-${idx}.xml`;
+      await writeSitemap(
+        fname,
+        chunk.map((row) => urlTag(locFor(row), lastmod, 'weekly')),
+      );
+      indexEntries.push({ path: `/sitemaps/${fname}`, lastmod });
+    }
+  }
+}
+
 async function main() {
   console.log('[sitemap] starting');
   await mkdir(SITEMAPS_DIR, { recursive: true });
@@ -369,6 +437,9 @@ async function main() {
       indexEntries.push({ path: `/sitemaps/${fname}`, lastmod });
     }
   }
+
+  /* ---------- integrity wiki (canonical URLs only, no /page/N/) ---------- */
+  await writeIntegritySitemaps(today, indexEntries);
 
   /* ---------- inject dynamic blog ---------- */
   indexEntries.push({ path: '/sitemap-blog.xml', lastmod: today });

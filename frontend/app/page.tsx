@@ -103,6 +103,12 @@ export default async function Home() {
             >
               Archive stats
             </Link>
+            <Link
+              href="/integrity/"
+              className="inline-flex items-center rounded-md border border-gray-700 px-5 py-2.5 text-sm font-semibold text-gray-200 hover:border-gray-500 hover:text-white"
+            >
+              Paper integrity wiki
+            </Link>
           </div>
         </div>
       </section>

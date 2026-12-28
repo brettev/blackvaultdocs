@@ -49,6 +49,18 @@ export default function AboutPage() {
         researchers, journalists, and machines alike.
       </p>
 
+      <h2 className="mt-10 text-xl font-bold text-white">Paper integrity wiki</h2>
+      <p className="mt-3 text-gray-300">
+        BlackVaultDocs also publishes a linked{' '}
+        <Link href="/integrity/" className="text-red-400 hover:text-red-300">
+          paper integrity wiki
+        </Link>
+        : retracted papers, expressions of concern, and clearly labeled 2026 flags,
+        joined to journals, publishers, institutions, countries, and recorded reasons.
+        A flag is not a finding of misconduct. Each paper page points back to the DOI
+        or retraction notice.
+      </p>
+
       <h2 className="mt-10 text-xl font-bold text-white">Corrections and additions</h2>
       <p className="mt-3 text-gray-300">
         Found a mislabeled record or know of a collection we should ingest?
